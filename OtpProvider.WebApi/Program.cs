@@ -14,6 +14,7 @@ builder.Services.AddScoped<GmailEmailService>();
 builder.Services.AddScoped<SendGridEmailService>();
 builder.Services.AddScoped<EmailServiceFactory>();
 builder.Services.AddScoped<OtpSenderFactory>();
+builder.Services.AddSwaggerGen();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -24,6 +25,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
