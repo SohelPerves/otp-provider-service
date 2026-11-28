@@ -2,14 +2,22 @@
 {
     public abstract class BaseEmailService : IEmailService
     {
-        public void SendEmail(string to, string subject, string body)
+        public async Task SendEmailAsync(
+            string to,
+            string subject,
+            string body)
         {
             var formattedBody = FormatBody(body);
+
             Log(to, subject);
-            Send(to, subject, formattedBody);
+
+            await SendAsync(to, subject, formattedBody);
         }
 
-        protected abstract void Send(string to, string subject, string formattedBody);
+        protected abstract Task SendAsync(
+            string to,
+            string subject,
+            string formattedBody);
 
         protected virtual string FormatBody(string body)
         {
@@ -18,8 +26,8 @@
 
         protected void Log(string to, string subject)
         {
-            Console.WriteLine($"[Email Log] Sending to {to} with subject: {subject}");
+            Console.WriteLine(
+                $"[Email Log] Sending to {to} with subject: {subject}");
         }
     }
-
 }

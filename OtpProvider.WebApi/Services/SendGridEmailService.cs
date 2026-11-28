@@ -2,14 +2,11 @@
 {
     public class SendGridEmailService : BaseEmailService, IBulkEmailService
     {
-        protected override void Send(string to, string subject, string formattedBody)
+        protected override Task SendAsync( string to,string subject, string formattedBody)
         {
             Console.WriteLine($"[SendGrid] To: {to} | Subject: {subject} | Body: {formattedBody}");
-        }
 
-        protected override string FormatBody(string body)
-        {
-            return $"[Formatted Email Body]: {body}";
+            return Task.CompletedTask;
         }
 
         public void SendBulkEmail(List<string> recipients, string subject, string body)

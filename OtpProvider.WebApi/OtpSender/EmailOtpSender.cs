@@ -11,10 +11,14 @@ namespace OtpProvider.WebApi.OtpSender
             _emailService = emailService;
         }
 
-        public void SendOtp(string destination, string message)
+        public async Task SendOtpAsync(
+            string destination,
+            string message)
         {
-            _emailService.SendEmail(destination, "Your OTP Code", message);
+            await _emailService.SendEmailAsync(
+                destination,
+                "Your OTP Code",
+                message);
         }
     }
-
 }
