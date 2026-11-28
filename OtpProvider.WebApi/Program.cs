@@ -9,12 +9,15 @@ builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.SuppressModelStateInvalidFilter = false;
 });
-builder.Services.AddScoped<SmsOtpSender>();
-builder.Services.AddScoped<GmailEmailService>();
-builder.Services.AddScoped<SendGridEmailService>();
-builder.Services.AddScoped<EmailServiceFactory>();
-builder.Services.AddScoped<OtpSenderFactory>();
+builder.Services.AddTransient<GmailEmailService>();
+builder.Services.AddTransient<SendGridEmailService>();
+builder.Services.AddTransient<SmsOtpSender>();
+
+builder.Services.AddSingleton<EmailServiceFactory>();
+builder.Services.AddSingleton<OtpSenderFactory>();
 builder.Services.AddSwaggerGen();
+
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 

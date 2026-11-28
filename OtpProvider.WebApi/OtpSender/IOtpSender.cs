@@ -2,6 +2,8 @@
 {
     public interface IOtpSender
     {
-        void SendOtp(string destination, string message);
+        Task SendOtpAsync(
+            string destination,
+            string message);
     }
 }

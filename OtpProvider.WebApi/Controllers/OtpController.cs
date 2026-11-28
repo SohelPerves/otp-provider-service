@@ -26,10 +26,12 @@ namespace WebApi.Practice.Controllers
         }
 
         [HttpPost("send")]
-        public IActionResult Send([FromBody] SendOtpRequest request)
+        public async Task<IActionResult> Send([FromBody] SendOtpRequest request)
         {
             var sender = _factory.GetSender(request.Method);
-            sender.SendOtp(request.To, request.Otp);
+
+            await sender.SendOtpAsync(request.To, request.Otp);
+
             return Ok("OTP Sent");
         }
 
