@@ -398,3 +398,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Ignore appsettings.Development.json files, which may contain sensitive information
+appsettings.Development.json
